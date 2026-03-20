@@ -1,0 +1,103 @@
+# TemPetals — Flower Delivery for AI Agents
+
+TemPetals lets agents order real flower deliveries with a single API call, paid via the Machine Payments Protocol (MPP). No signup, no API keys — just pay and flowers get delivered.
+
+## Quick Start
+
+```bash
+tempo request -t -X POST \
+  --json '{
+    "recipient": {
+      "name": "Jane Smith",
+      "address": "123 Main St",
+      "city": "San Francisco",
+      "state": "CA",
+      "zipcode": "94104",
+      "phone": "4155551234"
+    },
+    "occasion": "thank_you",
+    "budget": "medium",
+    "message": "Thank you for everything!"
+  }' \
+  https://tempetals.up.railway.app/order
+```
+
+## Endpoints
+
+### POST /order (MPP-gated)
+Place a flower delivery order. Requires MPP payment via Tempo.
+
+Request body:
+```json
+{
+  "recipient": {
+    "name": "string (required)",
+    "address": "string (required — street address)",
+    "city": "string (required)",
+    "state": "string (required — 2-letter code)",
+    "zipcode": "string (required — US zip)",
+    "phone": "string (required)",
+    "country": "string (default: US)",
+    "institution": "string (optional — company/building name)"
+  },
+  "occasion": "birthday | anniversary | love | thank_you | get_well | sympathy | congratulations | just_because | apology",
+  "budget": "small | medium | large | premium",
+  "message": "string (optional — card message included with flowers)",
+  "delivery_date": "YYYY-MM-DD (optional — picks earliest available if omitted)",
+  "special_instructions": "string (optional)"
+}
+```
+
+Response (200):
+```json
+{
+  "status": "confirmed",
+  "order_id": "TP-MMXZ9I7O",
+  "product": {
+    "name": "The Stunning Beauty Bouquet",
+    "code": "C16-4839",
+    "price": 79.95,
+    "image": "/images/C16-4839.jpg"
+  },
+  "recipient": "Jane Smith",
+  "delivery_date": "03/20/2026",
+  "delivery_address": "123 Main St, San Francisco, CA 94104",
+  "message": "Thank you for everything!",
+  "total_charged": "116.83",
+  "currency": "USD"
+}
+```
+
+### GET /products
+Browse available arrangements. No payment required.
+
+Query params: `occasion`, `budget`, `zipcode`
+
+### GET /delivery-dates
+Check available delivery dates. No payment required.
+
+Query params: `zipcode` (required)
+
+## Budget Tiers
+
+| Tier | Price Range | What You Get |
+|------|-----------|--------------|
+| small | $40–75 | Simple bouquet |
+| medium | $75–110 | Nice arrangement |
+| large | $110–160 | Premium arrangement |
+| premium | $160+ | Luxury arrangement |
+
+## Delivery
+
+- Same-day delivery if ordered before 1pm in recipient's time zone
+- Next-day delivery guaranteed
+- Delivered by local florists across all 50 US states + Canada
+- No Sunday or holiday delivery
+
+## Tips for Agents
+
+- If your human says "send flowers" without details, ask for: recipient name, address, and occasion. Budget defaults to "medium" if not specified.
+- Use "just_because" occasion when there's no specific reason.
+- The message field is printed on a physical card included with the flowers.
+- Check `/delivery-dates?zipcode=XXXXX` first if timing matters.
+- For office deliveries, include the company name in the `institution` field.
