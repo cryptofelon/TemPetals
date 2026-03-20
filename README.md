@@ -105,5 +105,6 @@ tempo request -t -X POST \
 
 MIT
 
-### TODO:
+
+# TODO:
 - [ ] Allow discovery of TemPetals via `tempo wallet services --search flowers`
