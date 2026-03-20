@@ -8,7 +8,7 @@ Send real flowers to anyone, anywhere in the US — with a single API call. No s
 
 ## How it works
 
-1. Agent discovers TemPetals via `tempo wallet services --search flowers`
+1. Agent reads [`llms.txt`](https://tempetals.up.railway.app/llms.txt) or [`SKILL.md`](https://tempetals.up.railway.app/SKILL.md) to learn the API
 2. Agent sends `POST /order` with recipient details, occasion, and budget
 3. TemPetals returns a `402 Payment Required` with the price
 4. Agent pays via Tempo (stablecoin, ~500ms)
@@ -104,3 +104,6 @@ tempo request -t -X POST \
 ## License
 
 MIT
+
+### TODO:
+- [ ] Allow discovery of TemPetals via `tempo wallet services --search flowers`

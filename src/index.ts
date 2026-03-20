@@ -15,12 +15,12 @@ app.use("*", cors());
 
 // Serve llms.txt and SKILL.md
 app.get("/llms.txt", async (c) => {
-  const text = await Bun.file(new URL("../public/llms.txt", import.meta.url).pathname).text();
+  const text = await Bun.file(new URL("../agents/llms.txt", import.meta.url).pathname).text();
   return c.text(text);
 });
 
 app.get("/SKILL.md", async (c) => {
-  const text = await Bun.file(new URL("../public/SKILL.md", import.meta.url).pathname).text();
+  const text = await Bun.file(new URL("../agents/SKILL.md", import.meta.url).pathname).text();
   return c.text(text);
 });
 
