@@ -9,12 +9,14 @@ import { proxyImageUrl } from "../lib/image-url.js";
 
 const orderRoutes = new Hono();
 
-// Non-MPP endpoint for testing the full flow without payment
-orderRoutes.post("/order/test", async (c) => {
-  const body = await c.req.json<OrderRequest>();
-  const result = await processOrder(body);
-  return c.json(result, result.status === "confirmed" ? 200 : 400);
-});
+// Non-MPP endpoint for testing the full flow without payment (dev only)
+if (process.env.NODE_ENV !== "production") {
+  orderRoutes.post("/order/test", async (c) => {
+    const body = await c.req.json<OrderRequest>();
+    const result = await processOrder(body);
+    return c.json(result, result.status === "confirmed" ? 200 : 400);
+  });
+}
 
 // Health/info
 orderRoutes.get("/", (c) => {
