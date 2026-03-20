@@ -4,6 +4,8 @@
 
 Send real flowers to anyone, anywhere in the US — with a single API call. No signup, no API keys, no checkout flow. Just pay via MPP and flowers get delivered.
 
+> 🧪 **Live demo, limited run** — the hosted instance at `tempetals.up.railway.app` is backed by a prepaid balance and will only process a handful of real orders. Self-host for unlimited use.
+
 ## How it works
 
 1. Agent discovers TemPetals via `tempo wallet services --search flowers`
